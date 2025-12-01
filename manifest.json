@@ -1,0 +1,30 @@
+{
+  "manifest_version": 3,
+  "name": "GitHub PR 智能摘要助手",
+  "version": "0.1.0",
+  "description": "在 GitHub 提交 PR 页面，自动分析变更并生成标题与描述",
+  "action": {
+    "default_title": "PR 助手",
+    "default_popup": "popup.html"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "permissions": ["storage", "tabs", "scripting"],
+  "host_permissions": [
+    "https://api.siliconflow.cn/*",
+    "*://*/*" 
+  ],
+  "content_scripts": [
+    {
+      "matches": [
+        "https://github.com/*/*/compare/*",
+        "https://github.com/*/*/pull/*",
+        "https://github.com/*/*/pulls",
+        "https://github.com/*/*/pull/new/*"
+      ],
+      "js": ["utils.js", "content.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}

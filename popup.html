@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <title>PR 助手</title>
+  <style>
+    body{font-family:system-ui,-apple-system,Arial;min-width:320px;margin:12px}
+    .row{display:flex;gap:8px;align-items:center;margin-bottom:8px}
+    label{width:88px}
+    input,select,button,textarea{font-size:14px}
+    input,textarea{width:220px;padding:6px}
+    textarea{height:96px}
+    .actions{display:flex;gap:8px;margin-top:10px}
+    .desc{font-size:12px;color:#666}
+  </style>
+</head>
+<body>
+  <div class="row"><label>Base URL</label><input id="baseUrl" placeholder="https://api.siliconflow.cn/v1/chat/completions"></div>
+  <div class="row"><label>API Key</label><input id="apiKey" type="password" placeholder="sk-..."></div>
+  <div class="row"><label>Model</label><input id="model" placeholder="moonshotai/Kimi-K2-Instruct-0905"></div>
+  <div class="row"><label>输入上限</label><input id="inputLimit" type="number" placeholder="28000"></div>
+  <div class="desc">仅在 GitHub PR 创建页使用。保存后下次默认使用以上设置。</div>
+  <div class="actions">
+    <button id="save">保存设置</button>
+    <button id="preview">生成预览</button>
+    <button id="apply">生成并填入</button>
+  </div>
+  <div id="status" class="desc"></div>
+  <div class="row"><label>标题预览</label><input id="previewTitle" readonly></div>
+  <div class="row"><label>描述预览</label><textarea id="previewDesc" readonly></textarea></div>
+  <script src="utils.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>
